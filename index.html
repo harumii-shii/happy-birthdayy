@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Airah</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    position: relative;
+    background: linear-gradient(160deg, #ffd1dc 0%, #ffb6c1 40%, #ff8fab 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* floating background hearts */
+  .heart-bg {
+    position: absolute;
+    top: -10%;
+    color: rgba(255,255,255,0.55);
+    font-size: 28px;
+    animation: floatUp linear infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+
+  .heart-fall {
+    position: absolute;
+    top: -10%;
+    color: rgba(255,255,255,0.55);
+    font-size: 28px;
+    animation: fallDown linear infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @keyframes fallDown {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(115vh) rotate(-25deg); opacity: 0; }
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    padding: 24px;
+    z-index: 2;
+  }
+
+  .prompt {
+    color: #7a1f3d;
+    font-size: 18px;
+    margin-bottom: 18px;
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Gift box */
+  .gift {
+    position: relative;
+    width: 140px;
+    height: 120px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .gift:hover { transform: scale(1.06); }
+  .gift:active { transform: scale(0.95); }
+
+  .gift-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 140px;
+    height: 90px;
+    background: linear-gradient(135deg, #ff5c8a, #d6336c);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(180, 30, 80, 0.4);
+  }
+
+  .gift-lid {
+    position: absolute;
+    top: 18px;
+    left: -6px;
+    width: 152px;
+    height: 26px;
+    background: linear-gradient(135deg, #ff85a2, #e8447a);
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(180,30,80,0.35);
+  }
+
+  .ribbon-v {
+    position: absolute;
+    bottom: 0;
+    left: 62px;
+    width: 16px;
+    height: 90px;
+    background: #ffe066;
+  }
+  .ribbon-h {
+    position: absolute;
+    top: 18px;
+    left: -6px;
+    width: 152px;
+    height: 26px;
+    background: #ffe066;
+    clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
+  }
+
+  .bow {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 34px;
+  }
+  .bow::before, .bow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    background: #ffe066;
+    border-radius: 50% 50% 50% 0;
+  }
+  .bow::before { left: 0; transform: rotate(-40deg); }
+  .bow::after  { right: 0; transform: rotate(40deg) scaleX(-1); }
+
+  /* pop pieces */
+  .piece {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    width: 60px;
+    height: 40px;
+    background: #ff5c8a;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gift.popped .gift-box,
+  .gift.popped .gift-lid,
+  .gift.popped .ribbon-v,
+  .gift.popped .ribbon-h,
+  .gift.popped .bow {
+    animation: burst 0.55s ease forwards;
+  }
+
+  @keyframes burst {
+    0%   { transform: scale(1); opacity: 1; }
+    60%  { transform: scale(1.3) rotate(8deg); opacity: 1; }
+    100% { transform: scale(0.2) rotate(25deg); opacity: 0; }
+  }
+
+  .sparkle {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #fff3b0;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .gift.popped .sparkle {
+    animation: sparkle-fly 0.9s ease-out forwards;
+  }
+
+  @keyframes sparkle-fly {
+    0%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+  }
+
+  .message-card {
+    margin-top: 26px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 14px 30px rgba(180, 30, 80, 0.25);
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+  }
+
+  .message-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .message-card h1 {
+    margin: 0 0 12px;
+    color: #d6336c;
+    font-size: 24px;
+  }
+
+  .message-card p {
+    margin: 0;
+    color: #6b2138;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .hidden {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="prompt" id="prompt">tap the gift 🎁</div>
+
+  <div class="gift" id="gift" onclick="popGift()">
+    <div class="gift-lid"></div>
+    <div class="gift-box"></div>
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+    <div class="bow"></div>
+  </div>
+
+  <div class="message-card" id="messageCard">
+    <h1>Happy Birthday Airah 🎂</h1>
+    <p>I hope one day you'll become the person you used to be again.</p>
+  </div>
+</div>
+
+<script>
+  // floating background hearts
+  const body = document.body;
+  const heartChars = ["💗","💕","💖","🩷","❤"];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement("div");
+    h.className = "heart-bg";
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + "%";
+    h.style.fontSize = (16 + Math.random() * 22) + "px";
+    h.style.animationDuration = (7 + Math.random() * 8) + "s";
+    h.style.animationDelay = (Math.random() * 8) + "s";
+    body.appendChild(h);
+  }
+
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement("div");
+    h.className = "heart-fall";
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + "%";
+    h.style.top = "-10%";
+    h.style.fontSize = (16 + Math.random() * 22) + "px";
+    h.style.animationDuration = (7 + Math.random() * 8) + "s";
+    h.style.animationDelay = (Math.random() * 8) + "s";
+    body.appendChild(h);
+  }
+
+  let popped = false;
+  function popGift() {
+    if (popped) return;
+    popped = true;
+
+    const gift = document.getElementById("gift");
+    gift.classList.add("popped");
+
+    // sparkle burst
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 60;
+      s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      s.style.setProperty("--dy", Math.sin(angle) * dist - 20 + "px");
+      s.style.animationDelay = (Math.random() * 0.15) + "s";
+      gift.appendChild(s);
+    }
+
+    document.getElementById("prompt").style.opacity = "0";
+
+    setTimeout(() => {
+      gift.classList.add("hidden");
+      document.getElementById("messageCard").classList.add("show");
+    }, 550);
+  }
+</script>
+
+</body>
+</html>
